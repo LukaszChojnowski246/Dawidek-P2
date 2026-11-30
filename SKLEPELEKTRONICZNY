@@ -20,6 +20,13 @@ SELECT imie, UPPER(nazwisko) FROM klienci;
 SELECT length(nazwa) FROM produkty WHERE length(nazwa) < 25 ORDER BY length(nazwa) DESC;
 11.
 SELECT concat(substring(lower(imie), 1, 1), '', lower(nazwisko)) FROM klienci LIMIT 15;
-12.
+13.
+SELECT id_produktu ,CONCAT(SUBSTRING(kod_produktu, 1,3),SUBSTRING(kod_produktu, 8,8) ) FROM produkty ORDER BY id_produktu LIMIT 20;
+14.
+SELECT id_produktu, LOWER(REPLACE(nazwa, ' ', '-')) FROM produkty ORDER BY id_produktu LIMIT 10;
+15.
+SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE'%faktur%';
+16.
+
 
 https://drive.google.com/drive/folders/1YMeTJw_1diJmcmgeeHPPvgmSPED3hk3t
