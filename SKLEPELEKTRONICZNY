@@ -27,6 +27,8 @@ SELECT id_produktu, LOWER(REPLACE(nazwa, ' ', '-')) FROM produkty ORDER BY id_pr
 15.
 SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE'%faktur%';
 16.
+SELECT concat(substring(imie,1,1),".", substring(nazwisko, 1,1)," ", UPPER(substring(miasto,1, 3))) FROM klienci;
+17.
 
 
 https://drive.google.com/drive/folders/1YMeTJw_1diJmcmgeeHPPvgmSPED3hk3t
