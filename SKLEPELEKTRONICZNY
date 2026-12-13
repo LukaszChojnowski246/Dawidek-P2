@@ -28,7 +28,39 @@ SELECT id_produktu, LOWER(REPLACE(nazwa, ' ', '-')) FROM produkty ORDER BY id_pr
 SELECT id_zamowienia, data_zamowienia, uwagi FROM zamowienia WHERE uwagi LIKE'%faktur%';
 16.
 SELECT concat(substring(imie,1,1),".", substring(nazwisko, 1,1)," ", UPPER(substring(miasto,1, 3))) FROM klienci;
-17.
-
+19
+SELECT nazwa, cena_netto, ROUND(cena_netto * 1.23, 2) AS brutto, ROUND(cena_netto * 0.23, 2) AS vat FROM produkty ORDER BY cena_netto ASC LIMIT 15;
+20
+SELECT nazwa, CEIL(cena_netto * 1.23) AS w_gore, FLOOR(cena_netto * 1.23) AS w_dol FROM produkty ORDER BY cena_netto DESC LIMIT 15;
+21
+SELECT ROUND(ilosc * cena_jednostkowa * (1 - rabat_proc / 100), 2) AS po_rabacie FROM pozycje_zamowien WHERE id_zamowienia = 100;
+22
+SELECT pz.id_pozycji, p.nazwa, pz.cena_jednostkowa, p.cena_netto, ABS(pz.cena_jednostkowa - p.cena_netto) AS roznica FROM pozycje_zamowien pz JOIN produkty p ON pz.id_produktu = p.id_produktu ORDER BY roznica DESC LIMIT 10;
+23
+SELECT nazwa, ROUND((cena_netto * 1.23) / 12, 2) AS rata FROM produkty WHERE cena_netto > 1000 ORDER BY rata DESC;
+24
+SELECT imie, nazwisko, pensja * 12 AS roczna, ROUND(pensja * 1.07, 0) AS po_podwyzce, MOD(pensja, 1000) AS reszta FROM pracownicy;
+25
+SELECT nazwa, ROUND(SQRT(cena_netto), 2) AS pierwiastek, POWER(cena_netto, 2) AS kwadrat FROM produkty WHERE id_kategorii = 15;
+26
+SELECT id_pozycji, ROUND(ilosc * cena_jednostkowa * rabat_proc / 100, 2) AS rabat_zl FROM pozycje_zamowien WHERE id_zamowienia BETWEEN 1 AND 200 AND rabat_proc > 0 ORDER BY rabat_zl DESC LIMIT 15;
+27
+SELECT YEAR(data_zamowienia) AS rok, COUNT(*) AS ile FROM zamowienia GROUP BY rok ORDER BY rok;
+28
+SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') AS wiek FROM klienci WHERE TIMESTAMPDIFF(YEAR, data_urodzenia, '2026-11-23') > 65 ORDER BY wiek DESC;
+29
+SELECT metoda_platnosci, ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS srednio_dni FROM zamowienia WHERE data_wysylki IS NOT NULL GROUP BY metoda_platnosci;
+30
+SELECT id_zamowienia, DATE_FORMAT(data_zamowienia, '%d.%m.%Y %H:%i') AS data, status FROM zamowienia WHERE YEAR(data_zamowienia) = 2026 AND MONTH(data_zamowienia) = 11 ORDER BY data_zamowienia;
+31
+SELECT ELT(WEEKDAY(data_zamowienia) + 1, 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela') AS dzien, COUNT(*) AS ile FROM zamowienia GROUP BY WEEKDAY(data_zamowienia), dzien ORDER BY WEEKDAY(data_zamowienia);
+32
+SELECT COUNT(*) AS ile FROM zamowienia WHERE WEEKDAY(data_zamowienia) IN (5, 6) AND HOUR(data_zamowienia) >= 20;
+33
+SELECT id_zamowienia, data_dostarczenia, DATE_ADD(data_dostarczenia, INTERVAL 14 DAY) AS termin_zwrotu FROM zamowienia WHERE YEAR(data_dostarczenia) = 2026 AND MONTH(data_dostarczenia) = 10;
+34
+SELECT YEAR(data_zamowienia) AS rok, QUARTER(data_zamowienia) AS kwartal, COUNT(*) AS ile FROM zamowienia GROUP BY rok, kwartal ORDER BY rok, kwartal;
+35
+SELECT * FROM klienci WHERE DAY(data_rejestracji) = DAY(LAST_DAY(data_rejestracji));
 
 https://drive.google.com/drive/folders/1YMeTJw_1diJmcmgeeHPPvgmSPED3hk3t
