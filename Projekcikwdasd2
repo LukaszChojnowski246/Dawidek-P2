@@ -1,0 +1,35 @@
+# WYMAGANIA
+#     CRUD
+#     clasy
+#     try except
+#     połaczenie z bazą
+#     obiekty
+
+import sqlite3
+
+class Baza:
+    try:
+        conn = sqlite3.connect('sklep.db')
+        cursor = conn.cursor()
+
+
+        cursor.execute('''
+        CREATE TABLE IF NOT EXISTS stan (
+        id INTEGER PRIMARY KEY,
+        nazwa TEXT,
+        cena INTEGER
+            )   
+        ''')
+
+
+        users = [
+            ('GOW', 150)
+            ('COD', 130)
+            ('WOW', 0   )
+        ]
+        cursor.executemany('''
+            INSERT INTO stan (nazwa, cena) VALUES (?, ?)
+        ''', users)
+    except sqlite3.Error as cos:
+        print(f"błąd: {cos}")
+
