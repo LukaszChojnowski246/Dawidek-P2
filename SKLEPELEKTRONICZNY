@@ -52,8 +52,6 @@ SELECT imie, nazwisko, data_urodzenia, TIMESTAMPDIFF(YEAR, data_urodzenia, '2026
 SELECT metoda_platnosci, ROUND(AVG(DATEDIFF(data_wysylki, data_zamowienia)), 2) AS srednio_dni FROM zamowienia WHERE data_wysylki IS NOT NULL GROUP BY metoda_platnosci;
 30
 SELECT id_zamowienia, DATE_FORMAT(data_zamowienia, '%d.%m.%Y %H:%i') AS data, status FROM zamowienia WHERE YEAR(data_zamowienia) = 2026 AND MONTH(data_zamowienia) = 11 ORDER BY data_zamowienia;
-31
-SELECT ELT(WEEKDAY(data_zamowienia) + 1, 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela') AS dzien, COUNT(*) AS ile FROM zamowienia GROUP BY WEEKDAY(data_zamowienia), dzien ORDER BY WEEKDAY(data_zamowienia);
 32
 SELECT COUNT(*) AS ile FROM zamowienia WHERE WEEKDAY(data_zamowienia) IN (5, 6) AND HOUR(data_zamowienia) >= 20;
 33
