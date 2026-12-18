@@ -22,14 +22,40 @@ class Baza:
         ''')
 
 
-        users = [
+        game = [
             ('GOW', 150)
             ('COD', 130)
             ('WOW', 0   )
         ]
         cursor.executemany('''
             INSERT INTO stan (nazwa, cena) VALUES (?, ?)
-        ''', users)
+        ''', game)
+
+        cursor.execute('''
+        CREATE TABLE IF NOT EXISTS klucze (
+        id PRIMARY KEY,
+        klucz Varchar(15) UNIQUE,
+        Data_kupienia DATE,
+        Data_wykozystania DATE
+            )
+        ''')
+
+        Key = [
+            ('A4B4K-j7L2L-CC8MI', 2015-02-07, 2017-03-06 )
+            ('F8B4L-7F2J4-L9H3P', 2019-01-05, 2020-23-03 )
+            ('L6H4K-8H6P9-H4MN7', 2004-15-12, 2005-12-02 )
+            ('PKFBN-LH69H-NG95J', 2000-14-03, 2003-23-05 )
+            ('LGH7f-fhLfj-Ldhfe', 2026-23-05, 'NULL' )
+        ]
+
+
+        cursor.executemany('''
+        
+        ''')
+
+
+
+
+
     except sqlite3.Error as cos:
         print(f"błąd: {cos}")
-
